@@ -1,0 +1,60 @@
+review_id,user_id,product_id,rating,review_text,timestamp
+R000001,U001,P00453,5,"Great Relaxed Jeans, fits true to size and the charcoal shade looks even better in person.",2026-06-11T02:33:17
+R000002,U002,P00329,5,Solid pick. The regular fit works well and it held up after a few washes.,2026-06-20T09:20:25
+R000003,U003,P00507,4,"Great Zip Hoodie, fits true to size and the grey shade looks even better in person.",2026-06-04T14:03:23
+R000004,U004,P00325,5,"Great Denim Shirt, fits true to size and the maroon shade looks even better in person.",2026-06-14T17:10:25
+R000005,U004,P00447,4,Solid pick. The tailored fit works well and it held up after a few washes.,2026-06-15T18:36:50
+R000006,U004,P00456,5,Solid pick. The relaxed fit works well and it held up after a few washes.,2026-06-15T19:24:28
+R000007,S0004,P00112,4,"Great Sport Sandals, fits true to size and the sky blue shade looks even better in person.",2026-06-16T08:52:25
+R000008,S0004,P00196,3,"Decent Jogger Pants for the price, though the mustard shade is a little different from the photos.",2026-06-07T10:37:38
+R000009,S0004,P00010,4,"Great Running Sneakers, fits true to size and the olive shade looks even better in person.",2026-06-22T12:57:00
+R000010,S0004,P00336,5,Really happy with this Loafers — comfortable for travel wear and good quality cotton.,2026-06-15T14:34:41
+R000011,S0004,P00510,2,"Fit was off for me, would size differently next time.",2026-06-23T14:35:42
+R000012,S0005,P00527,5,Solid pick. The regular fit works well and it held up after a few washes.,2026-06-22T19:31:32
+R000013,S0007,P00378,1,"Fit was off for me, would size differently next time.",2026-06-10T05:35:25
+R000014,S0008,P00137,5,Solid pick. The regular fit works well and it held up after a few washes.,2026-06-19T08:16:58
+R000015,S0008,P00481,4,Solid pick. The relaxed fit works well and it held up after a few washes.,2026-06-20T08:20:31
+R000016,S0009,P00186,4,"Great Flannel Shirt, fits true to size and the sky blue shade looks even better in person.",2026-06-20T19:00:45
+R000017,S0010,P00583,3,"Decent Windbreaker for the price, though the charcoal shade is a little different from the photos.",2026-06-23T23:27:08
+R000018,S0013,P00196,5,"Great Jogger Pants, fits true to size and the mustard shade looks even better in person.",2026-06-25T12:44:18
+R000019,S0015,P00166,4,"Great A-Line Skirt, fits true to size and the black shade looks even better in person.",2026-06-24T19:21:07
+R000020,S0017,P00004,4,"Great Pleated Skirt, fits true to size and the white shade looks even better in person.",2026-06-11T03:45:56
+R000021,S0017,P00234,5,"Great Graphic Tee, fits true to size and the rust shade looks even better in person.",2026-06-25T05:40:35
+R000022,S0017,P00473,3,"Decent Strappy Sandals for the price, though the beige shade is a little different from the photos.",2026-06-09T06:37:28
+R000023,S0018,P00079,5,"Great Oxford Shoes, fits true to size and the white shade looks even better in person.",2026-06-23T08:08:47
+R000024,S0018,P00048,4,"Great Slide Sandals, fits true to size and the navy shade looks even better in person.",2026-06-21T13:02:58
+R000025,S0019,P00125,4,Really happy with this Wool Beanie — comfortable for wedding wear and good quality denim.,2026-06-21T18:18:35
+R000026,S0020,P00379,3,"Decent Running Sneakers for the price, though the mustard shade is a little different from the photos.",2026-06-11T21:55:26
+R000027,S0021,P00151,4,"Great Oxford Shoes, fits true to size and the beige shade looks even better in person.",2026-06-22T00:11:24
+R000028,S0022,P00325,2,Not what I expected — the leather feels thinner than described.,2026-06-26T04:30:47
+R000029,S0025,P00412,4,Really happy with this Strappy Sandals — comfortable for office wear and good quality polyester.,2026-06-15T16:45:42
+R000030,S0025,P00399,5,Really happy with this Chinos — comfortable for office wear and good quality leather.,2026-06-21T17:10:48
+R000031,S0026,P00174,3,"Okay overall — the regular fit runs slightly large, sizing down might help.",2026-06-26T20:49:33
+R000032,S0027,P00327,5,Solid pick. The slim fit works well and it held up after a few washes.,2026-06-11T00:03:24
+R000033,S0030,P00523,4,"Great Relaxed Jeans, fits true to size and the rust shade looks even better in person.",2026-06-26T05:25:27
+R000034,S0031,P00114,2,Not what I expected — the polyester feels thinner than described.,2026-06-28T14:27:47
+R000035,S0033,P00471,4,Really happy with this Crew Neck Tee — comfortable for office wear and good quality leather.,2026-06-20T02:44:58
+R000036,S0033,P00204,4,"Great Oversized Hoodie, fits true to size and the mustard shade looks even better in person.",2026-06-29T04:25:47
+R000037,S0033,P00100,5,"Great Denim Shirt, fits true to size and the sky blue shade looks even better in person.",2026-06-13T04:32:39
+R000038,S0034,P00173,4,Solid pick. The relaxed fit works well and it held up after a few washes.,2026-06-28T08:03:37
+R000039,S0035,P00361,2,Not what I expected — the polyester feels thinner than described.,2026-06-28T13:07:31
+R000040,S0035,P00084,5,"Great Cropped Hoodie, fits true to size and the navy shade looks even better in person.",2026-06-21T13:42:04
+R000041,S0037,P00392,4,"Great Zip Hoodie, fits true to size and the navy shade looks even better in person.",2026-06-19T22:02:21
+R000042,S0038,P00560,5,"Great Crew Neck Tee, fits true to size and the black shade looks even better in person.",2026-06-20T00:22:05
+R000043,S0039,P00209,2,Not what I expected — the synthetic mesh feels thinner than described.,2026-06-16T04:53:31
+R000044,S0039,P00400,5,"Great Loafers, fits true to size and the black shade looks even better in person.",2026-06-23T09:13:45
+R000045,S0039,P00424,5,Really happy with this Oxford Shirt — comfortable for party wear and good quality denim.,2026-06-15T09:15:46
+R000046,S0045,P00319,2,Not what I expected — the cotton blend feels thinner than described.,2026-06-26T05:55:47
+R000047,S0045,P00139,3,"Decent Canvas Sneakers for the price, though the navy shade is a little different from the photos.",2026-06-25T08:01:47
+R000048,S0045,P00097,3,"Okay overall — the slim fit runs slightly large, sizing down might help.",2026-06-27T08:03:50
+R000049,S0046,P00056,3,"Okay overall — the oversized fit runs slightly large, sizing down might help.",2026-06-25T10:14:51
+R000050,S0047,P00435,4,Really happy with this Flip-Flops — comfortable for office wear and good quality leather.,2026-06-30T20:07:53
+R000051,S0048,P00396,1,"Fit was off for me, would size differently next time.",2026-06-18T22:09:47
+R000052,S0048,P00496,4,Really happy with this Court Sneakers — comfortable for party wear and good quality leather.,2026-06-23T22:12:10
+R000053,S0049,P00050,4,"Great Cropped Hoodie, fits true to size and the black shade looks even better in person.",2026-06-22T03:03:09
+R000054,S0049,P00271,2,Not what I expected — the cotton feels thinner than described.,2026-07-01T03:05:23
+R000055,S0050,P00314,2,"Fit was off for me, would size differently next time.",2026-06-24T07:37:45
+R000056,S0054,P00566,3,"Decent Maxi Dress for the price, though the beige shade is a little different from the photos.",2026-07-01T23:25:41
+R000057,S0054,P00540,2,"Fit was off for me, would size differently next time.",2026-06-20T01:18:29
+R000058,S0056,P00492,5,Solid pick. The regular fit works well and it held up after a few washes.,2026-07-03T06:29:11
+R000059,S0059,P00155,1,"Fit was off for me, would size differently next time.",2026-06-22T21:15:13

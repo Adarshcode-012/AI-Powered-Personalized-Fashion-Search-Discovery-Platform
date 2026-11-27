@@ -1,0 +1,66 @@
+user_id,gender,age_group,preferred_category,preferred_brand,average_price,preferred_colors,preferred_fit
+U001,men,18-24,hoodies,Baseline Athletics,1400.0,black|charcoal,oversized
+U002,men,25-34,sneakers,Verve Athletic,4800.0,white|sky blue,regular
+U003,women,25-34,shirts,Crestwood Co.,2200.0,beige|cream,tailored
+U004,women,18-24,dresses,Paloma & Rye,1900.0,maroon|navy,regular
+U005,unisex,35-44,,,,,
+S0001,unisex,18-24,t-shirts,Verve Athletic,2012.66,grey|navy,regular
+S0002,unisex,18-24,shoes,Alder & Co.,674.8,white|grey,slim
+S0003,unisex,18-24,sneakers,Solstice Apparel,4438.11,rust|sky blue,relaxed
+S0004,men,45-54,shoes,Meridian Supply,4951.87,black|navy,relaxed
+S0005,women,35-44,jeans,Solstice Apparel,5764.67,olive|white,regular
+S0006,women,18-24,skirts,Baseline Athletics,3820.49,black|mustard,tailored
+S0007,men,45-54,shirts,Fenwick Studio,2112.48,cream|charcoal,oversized
+S0008,unisex,25-34,accessories,Northline,752.03,grey|beige,regular
+S0009,men,18-24,jackets,Meridian Supply,2993.76,olive|navy,oversized
+S0010,women,25-34,sandals,Meridian Supply,4360.01,cream|rust,regular
+S0011,unisex,25-34,sneakers,Verve Athletic,1846.46,mustard|maroon,oversized
+S0012,unisex,25-34,sandals,Baseline Athletics,5135.69,black|grey,regular
+S0013,women,45-54,dresses,Northline,1660.41,charcoal|olive,slim
+S0014,unisex,45-54,jackets,Ridgeline Outfitters,3023.69,beige|navy,slim
+S0015,unisex,35-44,accessories,Paloma & Rye,2856.39,charcoal|maroon,oversized
+S0016,men,25-34,sneakers,Driftwood Trail,1000.0,black|white,slim
+S0017,unisex,25-34,sandals,Alder & Co.,3780.25,maroon|rust,tailored
+S0018,women,35-44,sneakers,Urbane Fieldwear,4241.56,white|cream,tailored
+S0019,women,35-44,shirts,Meridian Supply,2891.21,mustard|black,oversized
+S0020,unisex,25-34,sneakers,Northline,5287.85,beige|cream,tailored
+S0021,unisex,25-34,jeans,Baseline Athletics,4693.81,sky blue|rust,regular
+S0022,unisex,35-44,hoodies,Urbane Fieldwear,1115.27,olive|beige,slim
+S0023,men,25-34,shoes,Northline,971.09,mustard|white,tailored
+S0024,men,25-34,sandals,Driftwood Trail,5707.67,navy|beige,tailored
+S0025,unisex,45-54,trousers,Fenwick Studio,4653.96,rust|grey,oversized
+S0026,women,35-44,hoodies,Fenwick Studio,2983.17,grey|rust,regular
+S0027,women,18-24,shoes,Fenwick Studio,1765.63,grey|black,regular
+S0028,unisex,18-24,trousers,Northline,5479.81,olive|white,tailored
+S0029,men,35-44,sandals,Driftwood Trail,1678.3,navy|charcoal,tailored
+S0030,women,25-34,hoodies,Alder & Co.,1547.25,white|cream,relaxed
+S0031,women,45-54,jackets,Driftwood Trail,5251.1,black|cream,regular
+S0032,men,45-54,accessories,Baseline Athletics,4903.26,white|grey,slim
+S0033,men,45-54,jeans,Alder & Co.,1509.18,mustard|grey,regular
+S0034,women,18-24,t-shirts,Ridgeline Outfitters,5996.05,black|white,slim
+S0035,men,45-54,hoodies,Driftwood Trail,1675.61,maroon|black,slim
+S0036,women,18-24,jackets,Meridian Supply,5595.85,mustard|beige,relaxed
+S0037,unisex,45-54,jeans,Solstice Apparel,2131.89,black|charcoal,tailored
+S0038,men,35-44,t-shirts,Urbane Fieldwear,3712.98,sky blue|rust,slim
+S0039,men,18-24,jeans,Northline,3772.69,cream|grey,relaxed
+S0040,men,25-34,shoes,Paloma & Rye,718.58,white|maroon,tailored
+S0041,unisex,35-44,dresses,Solstice Apparel,4183.49,olive|grey,oversized
+S0042,women,25-34,sandals,Ridgeline Outfitters,2149.98,olive|white,regular
+S0043,women,18-24,shirts,Fenwick Studio,1672.35,beige|navy,oversized
+S0044,men,25-34,skirts,Meridian Supply,1367.61,sky blue|beige,tailored
+S0045,unisex,18-24,sandals,Fenwick Studio,2146.58,cream|white,slim
+S0046,women,18-24,shirts,Verve Athletic,3542.73,beige|rust,tailored
+S0047,men,35-44,trousers,Ridgeline Outfitters,3988.31,beige|sky blue,relaxed
+S0048,women,18-24,shirts,Ridgeline Outfitters,2829.67,beige|black,regular
+S0049,women,25-34,sandals,Meridian Supply,1388.7,mustard|sky blue,relaxed
+S0050,unisex,18-24,shirts,Northline,5697.78,rust|navy,tailored
+S0051,men,35-44,shoes,Fenwick Studio,1314.52,navy|black,oversized
+S0052,women,18-24,skirts,Solstice Apparel,4251.37,cream|white,oversized
+S0053,unisex,45-54,shoes,Verve Athletic,1350.04,grey|navy,slim
+S0054,women,18-24,jeans,Verve Athletic,5584.68,maroon|cream,slim
+S0055,women,25-34,accessories,Northline,2603.98,black|mustard,slim
+S0056,men,45-54,skirts,Meridian Supply,5012.95,grey|rust,regular
+S0057,unisex,25-34,jackets,Baseline Athletics,2032.32,white|beige,oversized
+S0058,unisex,45-54,sandals,Fenwick Studio,2321.32,black|white,oversized
+S0059,men,35-44,t-shirts,Northline,3781.14,olive|rust,relaxed
+S0060,unisex,18-24,jackets,Paloma & Rye,1545.43,black|maroon,regular
