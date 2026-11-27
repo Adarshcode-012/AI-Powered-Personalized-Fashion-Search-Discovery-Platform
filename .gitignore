@@ -1,0 +1,55 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+frontend/dist/
+frontend/build/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Build artifacts
+dist/
+build/
+coverage/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+
+# Generated catalog, model, and reports
+data/raw/products.csv
+data/processed/products_cleaning_report.txt
+data/processed/analytics-validation.md
+ml/retrieval/artifacts/
+
+# Logs
+*.log
+logs/
