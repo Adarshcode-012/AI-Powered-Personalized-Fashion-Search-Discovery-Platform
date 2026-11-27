@@ -4,6 +4,14 @@ StyleSearch AI is a fashion discovery demo with keyword, semantic, and hybrid se
 
 The frontend uses React and TypeScript. The FastAPI backend uses PostgreSQL full-text search and pgvector. Semantic search uses locally generated TF-IDF and SVD embeddings. A rule-based parser handles queries without an external API key.
 
+## Project walkthrough
+
+See how a shopper narrows the catalog to running sneakers and opens a product. Then follow a search team through conversion metrics, the search funnel, query performance, and an investigation into a search with no results.
+
+![StyleSearch AI walkthrough showing the catalog, product search, a product detail page, and search analytics](docs/media/stylesearch-walkthrough.gif)
+
+[Watch or download the 31-second MP4](docs/media/stylesearch-walkthrough.mp4?raw=true)
+
 ## Quick start
 
 Use Docker Desktop in Linux container mode or Docker Engine with Compose. From the repository root, run the setup commands against a fresh database.
@@ -17,7 +25,7 @@ docker compose run --rm --no-deps backend python /app/scripts/generate_product_e
 docker compose up -d
 ```
 
-Open [the frontend](http://localhost:5173) or [the API reference](http://localhost:8000/docs). Try `black oversized shirt under 1500`, switch between Keyword, AI, and Hybrid, or select a demo persona to try the wishlist and profile. Use the interactive API reference to create an experiment before opening its results in the dashboard.
+Open [the frontend](http://localhost:5173) or [the API reference](http://localhost:8000/docs). Try `black shirt under 2000`, switch between Keyword, AI, and Hybrid, or select a demo persona to try the wishlist and profile. Use the interactive API reference to create an experiment before opening its results in the dashboard.
 
 Compose stores database data and generated embedding artifacts in named volumes. Reseeding preserves existing embeddings. After changing the catalog, regenerate embeddings and restart the backend so it loads the updated model.
 
@@ -52,7 +60,7 @@ The GitHub Actions workflow runs the backend suite with PostgreSQL and pgvector,
 
 ## Demo data
 
-The repository includes seed CSVs for 597 synthetic products, 65 synthetic users, and simulated events, orders, and reviews. Product images are placeholders. Search analytics and experiment outcomes are for demonstration.
+The repository includes seed CSVs for 597 synthetic products, 65 synthetic users, and simulated events, orders, and reviews. The catalog uses illustrative images selected by product subtype and tinted to match the catalog color. Search analytics and experiment outcomes are for demonstration.
 
 To rebuild the CSVs, run the scripts in this order from the repository root.
 
