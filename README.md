@@ -10,7 +10,6 @@ See how a shopper narrows the catalog to running sneakers and opens a product. T
 
 ![StyleSearch AI walkthrough showing the catalog, product search, a product detail page, and search analytics](docs/media/stylesearch-walkthrough.gif)
 
-[Watch or download the 31-second MP4](docs/media/stylesearch-walkthrough.mp4?raw=true)
 
 ## Quick start
 
