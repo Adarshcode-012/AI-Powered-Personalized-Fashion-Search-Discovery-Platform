@@ -1,5 +1,5 @@
 from app.repositories.product_repository import (
-    get_lexical_candidates, get_products_by_ids_filtered, _popularity_subquery,
+    get_lexical_candidates, get_products_by_ids_filtered, search_products, _popularity_subquery,
 )
 from app.services.semantic_retrieval_service import semantic_search
 from app.search_config import SEMANTIC_WEIGHT, LEXICAL_WEIGHT, SEMANTIC_CANDIDATE_LIMIT, \
@@ -16,16 +16,16 @@ def _minmax_normalize(scores: dict) -> dict:
     return {k: (v - lo) / (hi - lo) for k, v in scores.items()}
 
 
-def retrieve_candidates(session, normalized_query, retrieval_mode):
-    """Merge lexical and semantic candidates before filtering."""
+def retrieve_candidates(session, normalized_query, retrieval_mode, filters=None):
+    """Merge lexical and semantic candidates within the requested filters."""
     lexical_raw = {}
     semantic_raw = {}
 
     if retrieval_mode in ("baseline", "hybrid") and normalized_query.strip():
-        lexical_raw = dict(get_lexical_candidates(session, normalized_query, LEXICAL_CANDIDATE_LIMIT))
+        lexical_raw = dict(get_lexical_candidates(session, normalized_query, LEXICAL_CANDIDATE_LIMIT, filters))
 
     if retrieval_mode in ("ai", "hybrid") and normalized_query.strip():
-        semantic_raw = dict(semantic_search(session, normalized_query, SEMANTIC_CANDIDATE_LIMIT))
+        semantic_raw = dict(semantic_search(session, normalized_query, SEMANTIC_CANDIDATE_LIMIT, filters))
 
     lexical_norm = _minmax_normalize(lexical_raw)
     semantic_norm = _minmax_normalize(semantic_raw)
@@ -63,39 +63,15 @@ def retrieve_candidates(session, normalized_query, retrieval_mode):
 
 def get_filtered_candidates(session, normalized_query, filters, retrieval_mode):
     """Return the complete filtered candidate set for ranking."""
-    if retrieval_mode == "baseline":
-        from app.repositories.product_repository import search_products
-        rows, total, used_trigram_fallback = search_products(
-            session, normalized_query, filters, "relevance", 1, 10_000,
+    if retrieval_mode == "baseline" or not normalized_query.strip():
+        results, _ = search_hybrid(
+            session, normalized_query, filters, retrieval_mode, "relevance", 1, 10_000,
         )
-        return [
-            {
-                "product": row,
-                "score": float(row.baseline_score) if row.baseline_score is not None else 0.0,
-                "retrieval_method": (
-                    "lexical_trigram_fallback" if used_trigram_fallback else "lexical"
-                ),
-                "lexical_score": (
-                    float(row.baseline_score) if row.baseline_score is not None else None
-                ),
-                "semantic_score": None,
-            }
-            for row in rows
-        ]
+        return results
 
-    candidates = retrieve_candidates(session, normalized_query, retrieval_mode)
-
+    candidates = retrieve_candidates(session, normalized_query, retrieval_mode, filters)
     if not candidates:
-        from app.repositories.product_repository import search_products
-        rows, total, _ = search_products(session, "", filters, "relevance", 1, 10_000)
-        return [
-            {
-                "product": row, "score": float(row.baseline_score or 0),
-                "retrieval_method": "browse", "lexical_score": None,
-                "semantic_score": None,
-            }
-            for row in rows
-        ]
+        return []
 
     product_map = get_products_by_ids_filtered(session, list(candidates.keys()), filters)
     filtered = [
@@ -112,8 +88,7 @@ def get_filtered_candidates(session, normalized_query, filters, retrieval_mode):
 
 def search_hybrid(session, normalized_query, filters, retrieval_mode, sort, page, page_size):
     """Retrieve, filter, sort, and paginate products."""
-    if retrieval_mode == "baseline":
-        from app.repositories.product_repository import search_products
+    if retrieval_mode == "baseline" or not normalized_query.strip():
         rows, total, used_trigram_fallback = search_products(
             session, normalized_query, filters, sort, page, page_size,
         )
@@ -122,7 +97,8 @@ def search_hybrid(session, normalized_query, filters, retrieval_mode, sort, page
                 "product": row,
                 "score": float(row.baseline_score) if row.baseline_score is not None else 0.0,
                 "retrieval_method": (
-                    "lexical_trigram_fallback" if used_trigram_fallback else "lexical"
+                    "browse" if not normalized_query.strip()
+                    else "lexical_trigram_fallback" if used_trigram_fallback else "lexical"
                 ),
                 "lexical_score": (
                     float(row.baseline_score) if row.baseline_score is not None else None
@@ -133,20 +109,10 @@ def search_hybrid(session, normalized_query, filters, retrieval_mode, sort, page
         ]
         return annotated, total
 
-    candidates = retrieve_candidates(session, normalized_query, retrieval_mode)
+    candidates = retrieve_candidates(session, normalized_query, retrieval_mode, filters)
 
     if not candidates:
-        from app.repositories.product_repository import search_products
-        rows, total, _ = search_products(session, "", filters, sort, page, page_size)
-        annotated = [
-            {
-                "product": row, "score": float(row.baseline_score or 0),
-                "retrieval_method": "browse", "lexical_score": None,
-                "semantic_score": None,
-            }
-            for row in rows
-        ]
-        return annotated, total
+        return [], 0
 
     product_map = get_products_by_ids_filtered(session, list(candidates.keys()), filters)
     filtered_candidates = {pid: meta for pid, meta in candidates.items() if pid in product_map}

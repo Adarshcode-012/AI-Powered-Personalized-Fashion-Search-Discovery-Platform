@@ -8,6 +8,8 @@ WORD_SYNONYMS = {
     "tshirt": "t-shirts",
     "tshirts": "t-shirts",
     "sneaker": "sneakers",
+    "trainer": "sneakers",
+    "trainers": "sneakers",
     "jean": "jeans",
     "trouser": "trousers",
     "short": "shorts",
@@ -22,6 +24,9 @@ WORD_SYNONYMS = {
 }
 
 PHRASE_SYNONYMS = {
+    "t shirts": "t-shirts",
+    "t shirt": "t-shirts",
+    "t-shirt": "t-shirts",
     "party wear": "party",
     "casual wear": "casual",
     "formal wear": "formal",
@@ -31,7 +36,7 @@ PHRASE_SYNONYMS = {
 def _normalize_currency_and_numbers(text: str) -> str:
     """Normalize aliases such as 2k and strip thousands separators from prices."""
     text = text.replace("₹", "")
-    text = re.sub(r"\brs\.?\b", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\brs\.?\s*(?=\d)", "", text, flags=re.IGNORECASE)
 
     text = re.sub(r"(\d),(\d{3})\b", r"\1\2", text)
 
@@ -45,7 +50,7 @@ def _normalize_currency_and_numbers(text: str) -> str:
 
 def _apply_synonyms(text: str) -> str:
     for phrase, replacement in PHRASE_SYNONYMS.items():
-        text = text.replace(phrase, replacement)
+        text = re.sub(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", replacement, text)
     tokens = text.split()
     tokens = [WORD_SYNONYMS.get(tok, tok) for tok in tokens]
     return " ".join(tokens)

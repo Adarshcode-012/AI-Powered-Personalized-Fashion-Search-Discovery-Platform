@@ -8,6 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.product import Product, EMBEDDING_DIM
+from app.repositories.product_repository import _apply_filters
+from app.search_config import SEMANTIC_SIMILARITY_MIN
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 ARTIFACTS_DIR = ROOT / "ml" / "retrieval" / "artifacts"
@@ -60,7 +62,7 @@ def embed_query(normalized_query: str) -> Optional[List[float]]:
 
 
 def semantic_search(
-    session: Session, normalized_query: str, limit: int = 50,
+    session: Session, normalized_query: str, limit: int = 50, filters=None,
 ) -> List[Tuple[str, float]]:
     """Return product IDs and cosine similarity scores in descending order."""
     try:
@@ -74,9 +76,11 @@ def semantic_search(
     distance_expr = Product.embedding.cosine_distance(query_vector)
     stmt = (
         select(Product.product_id, distance_expr.label("distance"))
-        .where(Product.embedding.isnot(None))
+        .where(Product.embedding.isnot(None), distance_expr <= 1 - SEMANTIC_SIMILARITY_MIN)
         .order_by(distance_expr.asc())
         .limit(limit)
     )
+    if filters is not None:
+        stmt = _apply_filters(stmt, filters)
     rows = session.execute(stmt).all()
     return [(pid, 1.0 - float(dist)) for pid, dist in rows]

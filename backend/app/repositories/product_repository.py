@@ -15,8 +15,10 @@ def _apply_filters(stmt, filters):
         conditions.append(Product.availability.is_(True))
     if filters.category:
         conditions.append(Product.category == filters.category)
+    if filters.subcategory:
+        conditions.append(func.lower(Product.subcategory) == filters.subcategory.lower())
     if filters.brand:
-        conditions.append(Product.brand == filters.brand)
+        conditions.append(func.lower(Product.brand) == filters.brand.lower())
     if filters.color:
         conditions.append(Product.color == filters.color)
     if filters.fit:
@@ -27,6 +29,12 @@ def _apply_filters(stmt, filters):
         conditions.append(Product.occasion == filters.occasion)
     if filters.gender:
         conditions.append(Product.gender == filters.gender)
+    if filters.material:
+        conditions.append(Product.material == filters.material)
+    if filters.style:
+        conditions.append(Product.style == filters.style)
+    if filters.season:
+        conditions.append(Product.season == filters.season)
     if filters.price_min is not None:
         conditions.append(Product.price >= filters.price_min)
     if filters.price_max is not None:
@@ -89,7 +97,7 @@ def search_products(
 
         if total < TRIGRAM_FALLBACK_THRESHOLD:
             used_trigram_fallback = True
-            similarity_expr = func.similarity(Product.title, query_text)
+            similarity_expr = func.strict_word_similarity(query_text, Product.title)
             fallback_stmt = select(
                 Product, similarity_expr.label("baseline_score"),
                 literal_column("2").label("match_source"),
@@ -148,8 +156,8 @@ def search_products(
     return rows, total, used_trigram_fallback
 
 
-def get_lexical_candidates(session: Session, query_text: str, limit: int) -> List[Tuple[str, float]]:
-    """Return raw full-text scores for hybrid retrieval before applying hard filters."""
+def get_lexical_candidates(session: Session, query_text: str, limit: int, filters=None) -> List[Tuple[str, float]]:
+    """Return raw full-text scores for matching products."""
     if not query_text.strip():
         return []
     tsquery = func.plainto_tsquery("english", query_text)
@@ -160,9 +168,11 @@ def get_lexical_candidates(session: Session, query_text: str, limit: int) -> Lis
     stmt = (
         select(Product.product_id, rank_expr.label("score"))
         .where(Product.search_vector.op("@@")(tsquery))
-        .order_by(rank_expr.desc())
+        .order_by(rank_expr.desc(), Product.product_id)
         .limit(limit)
     )
+    if filters is not None:
+        stmt = _apply_filters(stmt, filters)
     rows = session.execute(stmt).all()
     return [(pid, float(score)) for pid, score in rows]
 

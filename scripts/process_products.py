@@ -2,15 +2,17 @@
 import csv
 import re
 from pathlib import Path
+from generate_raw_products import CATEGORIES, COLORS
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_PATH = ROOT / "data" / "raw" / "products.csv"
 PROCESSED_PATH = ROOT / "data" / "processed" / "products.csv"
 REPORT_PATH = ROOT / "data" / "processed" / "products_cleaning_report.txt"
 
-CANONICAL_CATEGORIES = {
-    "t-shirts", "shirts", "jeans", "trousers", "dresses", "skirts",
-    "jackets", "hoodies", "sneakers", "shoes", "sandals", "accessories",
+CATEGORY_BY_SUBCATEGORY = {
+    subcategory.casefold(): category
+    for category, subcategories in CATEGORIES.items()
+    for subcategory in subcategories
 }
 
 CATEGORY_SYNONYMS = {
@@ -72,11 +74,10 @@ def main():
         seen_ids.add(pid)
 
         orig_category = row["category"]
-        category = normalize_category(orig_category)
+        subcategory = normalize_whitespace(row["subcategory"])
+        category = CATEGORY_BY_SUBCATEGORY.get(subcategory.casefold(), normalize_category(orig_category))
         if category != orig_category:
             stats["category_normalized"] += 1
-        if category not in CANONICAL_CATEGORIES:
-            pass
 
         title = normalize_whitespace(row["title"])
         description = normalize_whitespace(row["description"])
@@ -84,7 +85,14 @@ def main():
 
         color = normalize_whitespace(row["color"]).lower()
         if not color:
-            color = "unspecified"
+            prefix = f"{subcategory} in ".casefold()
+            description_text = description.casefold()
+            described_color = (
+                description_text.removeprefix(prefix).partition(" with ")[0]
+                if description_text.startswith(prefix)
+                else ""
+            )
+            color = described_color if described_color in COLORS else "unspecified"
             stats["missing_color_filled"] += 1
 
         fit = normalize_whitespace(row["fit"]).lower() or "unspecified"
@@ -131,7 +139,7 @@ def main():
             "product_id": pid,
             "brand": brand,
             "category": category,
-            "subcategory": normalize_whitespace(row["subcategory"]),
+            "subcategory": subcategory,
             "title": title,
             "description": description,
             "color": color,
@@ -154,7 +162,7 @@ def main():
     PROCESSED_PATH.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = list(cleaned[0].keys())
     with PROCESSED_PATH.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(cleaned)
 

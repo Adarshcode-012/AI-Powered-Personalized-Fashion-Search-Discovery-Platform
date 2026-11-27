@@ -4,7 +4,6 @@ import random
 from pathlib import Path
 
 SEED = 42
-random.seed(SEED)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "raw" / "products.csv"
@@ -144,6 +143,7 @@ def build_row(idx: int) -> dict:
 
 
 def main():
+    random.seed(SEED)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     rows = [build_row(i) for i in range(1, N_PRODUCTS + 1)]
 

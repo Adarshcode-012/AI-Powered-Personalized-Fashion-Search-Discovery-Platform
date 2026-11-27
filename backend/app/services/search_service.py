@@ -9,6 +9,7 @@ from app.models.event import Event
 from app.models.search_query import SearchQuery
 from app.repositories.product_repository import get_product_by_id
 from app.services.hybrid_retrieval_service import search_hybrid, get_filtered_candidates
+from app.services.fallback_parser import parse_query_fallback, remaining_query
 from app.services.query_understanding_service import understand_query
 from app.services.user_profile_service import build_user_profile
 from app.services.ranking_service import rank_candidates, apply_diversity, deduplicate
@@ -35,6 +36,8 @@ def _merge_intent_into_filters(filters: SearchFilters, intent) -> SearchFilters:
     merged = filters.model_copy()
     if merged.category is None and intent.category:
         merged.category = intent.category
+    if merged.subcategory is None and intent.subcategory:
+        merged.subcategory = intent.subcategory
     if merged.brand is None and intent.brand:
         merged.brand = intent.brand
     if merged.color is None and intent.color:
@@ -47,6 +50,12 @@ def _merge_intent_into_filters(filters: SearchFilters, intent) -> SearchFilters:
         merged.occasion = intent.occasion
     if merged.gender is None and intent.gender:
         merged.gender = intent.gender
+    if merged.material is None and intent.material:
+        merged.material = intent.material
+    if merged.style is None and intent.style:
+        merged.style = intent.style
+    if merged.season is None and intent.season:
+        merged.season = intent.season
     if merged.price_min is None and intent.price_min is not None:
         merged.price_min = intent.price_min
     if merged.price_max is None and intent.price_max is not None:
@@ -78,15 +87,22 @@ def run_search(session: Session, request: SearchRequest) -> SearchResponse:
     normalized_for_retrieval = process_query_text(request.query)
     qu_result = None
 
-    if request.retrieval_mode in ("ai", "hybrid") and request.query.strip():
+    retrieval_query = normalized_for_retrieval
+    if request.query.strip():
         qu_start = time.perf_counter()
-        qu_result = understand_query(session, request.query)
+        if request.retrieval_mode == "baseline":
+            qu_result = parse_query_fallback(session, request.query)
+        else:
+            qu_result = understand_query(session, request.query)
         qu_latency_ms = round((time.perf_counter() - qu_start) * 1000, 2)
 
         normalized_for_retrieval = qu_result.normalized_query
         intent_dict = qu_result.intent.model_dump(exclude_none=True)
         parser_type = qu_result.parser_type
         effective_filters = _merge_intent_into_filters(request.filters, qu_result.intent)
+        retrieval_query = remaining_query(normalized_for_retrieval, qu_result.intent)
+        if not retrieval_query and not intent_dict:
+            retrieval_query = normalized_for_retrieval or request.query
 
     retrieval_start = time.perf_counter()
     ranking_latency_ms = None
@@ -96,7 +112,7 @@ def run_search(session: Session, request: SearchRequest) -> SearchResponse:
     if request.sort == "relevance":
         # Rank the full filtered candidate set before paginating.
         all_candidates = get_filtered_candidates(
-            session, normalized_for_retrieval, effective_filters, request.retrieval_mode,
+            session, retrieval_query, effective_filters, request.retrieval_mode,
         )
         total = len(all_candidates)
 
@@ -114,7 +130,7 @@ def run_search(session: Session, request: SearchRequest) -> SearchResponse:
     else:
         # Respect explicit sort orders without applying personalized ranking.
         results_with_meta, total = search_hybrid(
-            session, normalized_for_retrieval, effective_filters,
+            session, retrieval_query, effective_filters,
             request.retrieval_mode, request.sort, request.page, request.page_size,
         )
     retrieval_latency_ms = round((time.perf_counter() - retrieval_start) * 1000, 2)

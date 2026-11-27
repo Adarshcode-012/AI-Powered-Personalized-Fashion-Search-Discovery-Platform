@@ -7,12 +7,16 @@ from app.search_config import DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, VALID_SORT_OPTIO
 
 class SearchFilters(BaseModel):
     category: Optional[str] = None
+    subcategory: Optional[str] = None
     brand: Optional[str] = None
     color: Optional[str] = None
     fit: Optional[str] = None
     size: Optional[str] = None
     occasion: Optional[str] = None
     gender: Optional[str] = None
+    material: Optional[str] = None
+    style: Optional[str] = None
+    season: Optional[str] = None
     price_min: Optional[float] = Field(default=None, ge=0)
     price_max: Optional[float] = Field(default=None, ge=0)
     discount_min: Optional[float] = Field(default=None, ge=0, le=100)

@@ -384,3 +384,30 @@ def test_hard_filters_still_enforced_in_ai_mode(client):
     })
     data = resp.json()
     assert all(r["price"] <= 1000 for r in data["results"])
+
+
+@pytest.mark.parametrize("mode", ["baseline", "ai", "hybrid"])
+@pytest.mark.parametrize("sort", ["relevance", "price_asc"])
+@pytest.mark.parametrize("budget, expected_ids", [("4k", ["T003"]), ("2k", [])])
+def test_search_enforces_specific_product_type_and_budget(client, mode, sort, budget, expected_ids):
+    resp = client.post("/search", json={
+        "query": f"running sneaker under Rs. {budget}",
+        "retrieval_mode": mode,
+        "sort": sort,
+        "filters": {"availability_only": False},
+    })
+    assert resp.status_code == 200
+    assert [row["product_id"] for row in resp.json()["results"]] == expected_ids
+
+
+@pytest.mark.parametrize("mode", ["baseline", "ai", "hybrid"])
+@pytest.mark.parametrize("sort", ["relevance", "price_asc"])
+def test_unmatched_search_does_not_return_catalog(client, mode, sort):
+    resp = client.post("/search", json={
+        "query": "zzzxqv",
+        "retrieval_mode": mode,
+        "sort": sort,
+    })
+    assert resp.status_code == 200
+    assert resp.json()["pagination"]["total_results"] == 0
+    assert resp.json()["results"] == []
