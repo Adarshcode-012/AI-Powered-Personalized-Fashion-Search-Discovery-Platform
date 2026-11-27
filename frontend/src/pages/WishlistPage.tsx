@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getWishlist } from '../api/eventsClient'
 import { useDemoUser } from '../hooks/useDemoUser'
 import { DemoPersonaSelector } from '../components/DemoPersonaSelector'
+import { ProductImage } from '../components/ProductImage'
 
 export function WishlistPage() {
   const [demoUserId, setDemoUserId] = useDemoUser()
@@ -44,13 +45,13 @@ export function WishlistPage() {
               className="border border-neutral-200 rounded-lg p-3 hover:border-neutral-400"
             >
               <div className="aspect-[3/4] bg-neutral-100 rounded mb-2 overflow-hidden">
-                {item.image_url && (
-                  <img
-                    src={item.image_url}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                )}
+                <ProductImage
+                  url={item.image_url}
+                  title={item.title}
+                  subcategory={item.subcategory}
+                  color={item.color}
+                  loading="lazy"
+                />
               </div>
               <p className="text-xs text-neutral-500">{item.brand}</p>
               <p className="text-sm text-neutral-900">{item.title}</p>

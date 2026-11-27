@@ -5,6 +5,7 @@ import { getProduct, ApiError } from '../api/client'
 import { recordEvent, getWishlist } from '../api/eventsClient'
 import { useSessionId } from '../hooks/useSessionId'
 import { useDemoUser } from '../hooks/useDemoUser'
+import { ProductImage } from '../components/ProductImage'
 
 export function ProductDetailPage() {
   const { productId } = useParams<{ productId: string }>()
@@ -81,13 +82,12 @@ export function ProductDetailPage() {
       {!isLoading && !isError && data && (
         <div className="mt-6 grid sm:grid-cols-2 gap-8">
           <div className="aspect-[3/4] bg-neutral-100 rounded-lg overflow-hidden">
-            {data.image_url ? (
-              <img src={data.image_url} alt={data.title} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-neutral-400 text-sm">
-                No image available
-              </div>
-            )}
+            <ProductImage
+              url={data.image_url}
+              title={data.title}
+              subcategory={data.subcategory}
+              color={data.color}
+            />
           </div>
 
           <div>

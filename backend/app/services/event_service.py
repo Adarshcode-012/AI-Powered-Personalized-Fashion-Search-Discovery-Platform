@@ -59,7 +59,7 @@ def get_wishlist(session: Session, user_id: str) -> list[dict]:
         )
         SELECT r.product_id, r.timestamp,
                coalesce(r.metadata->>'action', 'add') AS action,
-               p.title, p.brand, p.price, p.image_url
+               p.title, p.brand, p.subcategory, p.color, p.price, p.image_url
         FROM ranked r
         JOIN products p ON p.product_id = r.product_id
         WHERE r.rn = 1
@@ -69,6 +69,7 @@ def get_wishlist(session: Session, user_id: str) -> list[dict]:
     return [
         {
             "product_id": r["product_id"], "title": r["title"], "brand": r["brand"] or "",
+            "subcategory": r["subcategory"], "color": r["color"],
             "price": float(r["price"]), "image_url": r["image_url"],
             "added_at": r["timestamp"].isoformat(),
         }

@@ -39,6 +39,8 @@ class WishlistItem(BaseModel):
     product_id: str
     title: str
     brand: str
+    subcategory: Optional[str] = None
+    color: Optional[str] = None
     price: float
     image_url: Optional[str]
     added_at: str

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ProductResult } from '../types/search'
+import { ProductImage } from './ProductImage'
 
 export function ProductCard({ product }: { product: ProductResult }) {
   const discountedPrice =
@@ -13,24 +14,19 @@ export function ProductCard({ product }: { product: ProductResult }) {
       className="group block rounded-lg border border-neutral-200 overflow-hidden hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
       aria-label={`View details for ${product.title}`}
     >
-      <div className="aspect-[3/4] bg-neutral-100 overflow-hidden">
-        {product.image_url ? (
-          <img
-            src={product.image_url}
-            alt={product.title}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-neutral-400 text-sm">
-            No image available
-          </div>
-        )}
+      <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
         {!product.availability && (
-          <span className="absolute mt-2 ml-2 bg-neutral-900 text-white text-xs px-2 py-1 rounded">
+          <span className="absolute left-2 top-2 bg-neutral-900 text-white text-xs px-2 py-1 rounded">
             Out of stock
           </span>
         )}
+        <ProductImage
+          url={product.image_url}
+          title={product.title}
+          subcategory={product.subcategory}
+          color={product.color}
+          loading="lazy"
+        />
       </div>
       <div className="p-3">
         {product.brand && (

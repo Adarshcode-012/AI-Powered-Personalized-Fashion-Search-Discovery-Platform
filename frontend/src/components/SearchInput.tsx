@@ -57,7 +57,7 @@ export function SearchInput({ initialValue, userId, sessionId, onSubmit }: Searc
         aria-controls="search-suggestions"
         aria-autocomplete="list"
         value={value}
-        placeholder='Try "black oversized shirt under 1500"'
+        placeholder='Try "black shirt under 2000"'
         className="w-full border border-neutral-300 rounded px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
         onChange={(e) => {
           setValue(e.target.value)

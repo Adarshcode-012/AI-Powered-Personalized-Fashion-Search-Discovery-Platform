@@ -166,7 +166,7 @@ export function SearchPage() {
           {!isLoading && !isError && data && data.results.length === 0 && (
             <div className="text-center py-16 text-neutral-600">
               <p className="font-medium">No products matched your search.</p>
-              <p className="text-sm mt-1">{data.message ?? 'Try removing a filter or broadening your query.'}</p>
+              <p className="text-sm mt-1">{data.message?.replace(/^No products matched your search\.\s*/i, '') || 'Try removing a filter or broadening your query.'}</p>
             </div>
           )}
 

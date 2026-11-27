@@ -12,6 +12,8 @@ export interface WishlistItem {
   product_id: string
   title: string
   brand: string
+  subcategory?: string | null
+  color?: string | null
   price: number
   image_url: string | null
   added_at: string
