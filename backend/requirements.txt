@@ -1,0 +1,27 @@
+SQLAlchemy==2.0.52
+alembic==1.19.2
+psycopg2-binary==2.9.13
+pgvector==0.5.0
+python-dotenv==1.2.2
+
+# Data pipeline
+pandas==3.0.2
+numpy==2.4.4
+Faker==40.38.0
+
+pytest==9.1.1
+
+# Notebook tooling
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.3.0
+
+# Search API and embeddings
+requests==2.33.1
+scikit-learn==1.8.0
+joblib==1.5.3
+fastapi==0.141.1
+uvicorn==0.52.4
+
+# FastAPI TestClient transport
+httpx==0.28.1
