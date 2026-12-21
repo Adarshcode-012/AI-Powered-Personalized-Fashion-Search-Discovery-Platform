@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: stylesearch-api-adarshcode-012
+    runtime: docker
+    plan: free
+    branch: deploy-render-vercel
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    dockerCommand: sh /app/backend/start-render.sh
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stylesearch-db
+          property: connectionString
+      - key: FRONTEND_URL
+        value: https://stylesearch-adarshcode-012.vercel.app
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+
+databases:
+  - name: stylesearch-db
+    plan: free
+    postgresMajorVersion: "16"
+    ipAllowList: []

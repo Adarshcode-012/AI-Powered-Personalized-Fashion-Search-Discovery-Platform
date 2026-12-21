@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend/app/ ./backend/app/
 COPY backend/alembic/ ./backend/alembic/
-COPY backend/alembic.ini ./backend/
+COPY backend/alembic.ini backend/start-render.sh ./backend/
 COPY scripts/seed_database.py scripts/generate_product_embeddings.py ./scripts/
 COPY data/processed/products.csv data/processed/users.csv data/processed/orders.csv data/processed/reviews.csv ./data/processed/
 COPY data/synthetic/events.csv ./data/synthetic/
