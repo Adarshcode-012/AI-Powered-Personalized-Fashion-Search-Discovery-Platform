@@ -1,7 +1,7 @@
 import type { ProductDetail, SearchRequest, SearchResponse } from '../types/search'
 
 // Both Vite and nginx proxy /api to the backend.
-const API_BASE = '/api'
+import { API_BASE } from './base'
 
 export class ApiError extends Error {
   status: number

@@ -47,7 +47,7 @@ export interface ExperimentResults {
   decision_reasoning: string
 }
 
-const API_BASE = '/api'
+import { API_BASE } from './base'
 
 export async function listExperiments(): Promise<Experiment[]> {
   const res = await fetch(`${API_BASE}/experiments`)

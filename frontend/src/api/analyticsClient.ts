@@ -76,7 +76,7 @@ export interface RootCauseReport {
   observations: string[]
 }
 
-const API_BASE = '/api'
+import { API_BASE } from './base'
 
 export interface AnalyticsFilters {
   date_from?: string

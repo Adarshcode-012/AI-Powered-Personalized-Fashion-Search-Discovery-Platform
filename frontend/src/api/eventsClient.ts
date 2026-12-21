@@ -1,4 +1,4 @@
-const API_BASE = '/api'
+import { API_BASE } from './base'
 
 export class EventApiError extends Error {
   status: number
